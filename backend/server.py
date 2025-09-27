@@ -361,7 +361,23 @@ async def get_device_notifications(device_id: str, limit: int = 100):
             }
         ).sort("timestamp", -1).limit(limit).to_list(length=None)
         
-        return [parse_from_mongo(notif) for notif in notifications]
+        # Clean up notifications by removing ObjectId and parsing dates
+        cleaned_notifications = []
+        for notif in notifications:
+            clean_notif = {
+                "id": str(notif.get("_id", notif.get("id", ""))),
+                "device_id": notif.get("device_id", ""),
+                "message": notif.get("message", ""),
+                "timestamp": notif.get("timestamp", "")
+            }
+            if isinstance(clean_notif["timestamp"], str):
+                try:
+                    clean_notif["timestamp"] = datetime.fromisoformat(clean_notif["timestamp"])
+                except:
+                    pass
+            cleaned_notifications.append(clean_notif)
+        
+        return cleaned_notifications
         
     except Exception as e:
         logger.error(f"Error getting notifications: {str(e)}")
@@ -377,7 +393,23 @@ async def get_all_notifications(limit: int = 200):
             {"timestamp": {"$gte": thirty_days_ago.isoformat()}}
         ).sort("timestamp", -1).limit(limit).to_list(length=None)
         
-        return [parse_from_mongo(notif) for notif in notifications]
+        # Clean up notifications by removing ObjectId and parsing dates
+        cleaned_notifications = []
+        for notif in notifications:
+            clean_notif = {
+                "id": str(notif.get("_id", notif.get("id", ""))),
+                "device_id": notif.get("device_id", ""),
+                "message": notif.get("message", ""),
+                "timestamp": notif.get("timestamp", "")
+            }
+            if isinstance(clean_notif["timestamp"], str):
+                try:
+                    clean_notif["timestamp"] = datetime.fromisoformat(clean_notif["timestamp"])
+                except:
+                    pass
+            cleaned_notifications.append(clean_notif)
+        
+        return cleaned_notifications
         
     except Exception as e:
         logger.error(f"Error getting all notifications: {str(e)}")
