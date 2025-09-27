@@ -1,0 +1,73 @@
+{
+  "summary": {
+    "tests_run": 9,
+    "tests_passed": 9,
+    "success_rate": 100.0,
+    "timestamp": "2025-09-27T13:35:21.613091"
+  },
+  "test_results": [
+    {
+      "test_name": "ESP32 data update",
+      "success": true,
+      "details": "Device test_device_1758980121 created and updated successfully",
+      "response_data": null,
+      "timestamp": "2025-09-27T13:35:21.245845"
+    },
+    {
+      "test_name": "Notification trigger (nt=1)",
+      "success": true,
+      "details": "Notification trigger processed",
+      "response_data": null,
+      "timestamp": "2025-09-27T13:35:21.322226"
+    },
+    {
+      "test_name": "Mode switch control",
+      "success": true,
+      "details": "Mode switched to manual (0)",
+      "response_data": null,
+      "timestamp": "2025-09-27T13:35:21.363582"
+    },
+    {
+      "test_name": "Pump switch control",
+      "success": true,
+      "details": "Pump switched on (1)",
+      "response_data": null,
+      "timestamp": "2025-09-27T13:35:21.398452"
+    },
+    {
+      "test_name": "Get all devices",
+      "success": true,
+      "details": "Found test device with all required fields",
+      "response_data": null,
+      "timestamp": "2025-09-27T13:35:21.437096"
+    },
+    {
+      "test_name": "Get specific device",
+      "success": true,
+      "details": "Device found and online",
+      "response_data": null,
+      "timestamp": "2025-09-27T13:35:21.472452"
+    },
+    {
+      "test_name": "Get device notifications",
+      "success": true,
+      "details": "Retrieved 1 notifications",
+      "response_data": null,
+      "timestamp": "2025-09-27T13:35:21.509413"
+    },
+    {
+      "test_name": "Get all notifications",
+      "success": true,
+      "details": "Retrieved 2 total notifications",
+      "response_data": null,
+      "timestamp": "2025-09-27T13:35:21.545516"
+    },
+    {
+      "test_name": "Device online status",
+      "success": true,
+      "details": "Device correctly marked as online after update",
+      "response_data": null,
+      "timestamp": "2025-09-27T13:35:21.611780"
+    }
+  ]
+}
