@@ -622,10 +622,19 @@ function App() {
 
 function AppContent() {
   const location = useLocation();
+  const navigate = useNavigate();
   const queryParams = new URLSearchParams(location.search);
   
   const isMobileView = queryParams.get('mobile') === 'true';
   const isTempView = queryParams.get('mobile2') === 'true';
+  
+  // Preserve URL parameters in browser history
+  React.useEffect(() => {
+    if (isMobileView || isTempView) {
+      // Store current URL in session storage for preservation
+      sessionStorage.setItem('esp32_current_url', location.pathname + location.search);
+    }
+  }, [location, isMobileView, isTempView]);
   
   if (isTempView) {
     return <MobileTemperatureView />;
